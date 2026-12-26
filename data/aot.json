@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "id": "aot-eren",
+      "name": "Eren Yeager",
+      "role": "Main",
+      "img": "https://miro.medium.com/v2/resize:fit:4800/format:webp/0*flEidneGL0f_HZM-.jpg"
+    },
+    {
+      "id": "aot-mikasa",
+      "name": "Mikasa Ackerman",
+      "role": "Main",
+      "img": "https://static0.cbrimages.com/wordpress/wp-content/uploads/2017/01/Attack-on-Titan-Mikasa-F.jpg?w=1200&h=675&fit=crop"
+    },
+    {
+      "id": "aot-armin",
+      "name": "Armin Arlert",
+      "role": "Main",
+      "img": "https://practicaltyping.com/wp-content/uploads/2022/04/armin.jpg"
+    },
+    {
+      "id": "aot-levi",
+      "name": "Levi Ackerman",
+      "role": "Supporting",
+      "img": "https://static0.cbrimages.com/wordpress/wp-content/uploads/2020/10/cleaning.jpg?q=50&fit=crop&w=825&dpr=1.5"
+    }
+  ]
+}

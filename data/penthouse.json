@@ -1,0 +1,60 @@
+{
+  "results": [
+    {
+      "id": "ph-su-ryeon",
+      "name": "Shim Su-ryeon",
+      "role": "Main",
+      "img": "https://static.wikia.nocookie.net/the-penthouse-war-in-lifekdrama/images/1/1d/Shim_Su-ryeon_Portrait.jpg/revision/latest?cb=20240411130516",
+      "quote": "Je vais tout leur reprendre, jusqu'à la dernière miette, et les faire payer pour ce qu'ils ont fait."
+    },
+    {
+      "id": "ph-seo-jin",
+      "name": "Cheon Seo-jin",
+      "role": "Main",
+      "img": "https://m.media-amazon.com/images/M/MV5BYmU1OWRmMjctMDQxMy00MTFiLWE3YmItYzEyYzQzZjA0MGQxXkEyXkFqcGc@._V1_.jpg",
+      "quote": "Le pouvoir et le succès appartiennent à ceux qui n'hésitent jamais à écraser les autres."
+    },
+    {
+      "id": "ph-yoon-hee",
+      "name": "Oh Yoon-hee",
+      "role": "Main",
+      "img": "https://static.wikia.nocookie.net/the-penthouse-war-in-lifekdrama/images/8/85/Oh_Yoon-hee_season_1.jpg/revision/latest?cb=20240316112941",
+      "quote": "Pour protéger l'avenir de ma fille, je suis prête à devenir un monstre s'il le faut."
+    },
+    {
+      "id": "ph-dan-tae",
+      "name": "Joo Dan-tae",
+      "role": "Main",
+      "img": "https://m.media-amazon.com/images/M/MV5BNWMzMzE0M2YtYjBmMy00NTI3LWE2YWYtMDhiNDNkZWY2MDNmXkEyXkFqcGc@._V1_.jpg",
+      "quote": "À Hera Palace, les règles ne s'appliquent qu'aux faibles."
+    },
+    {
+      "id": "ph-logan-lee",
+      "name": "Logan Lee",
+      "role": "Main",
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTleJIfZ-g8dwWB1TFaO5t8SjxA4w2a61BeNS8UDYDXnZJ6Ts2kh91hKmSS&s=10",
+      "quote": "La vérité finit toujours par éclater, même si on essaie de l'enterrer sous des millions."
+    },
+    {
+      "id": "ph-ro-na",
+      "name": "Bae Ro-na",
+      "role": "Supporting",
+      "img": "https://static.wikia.nocookie.net/penthousefanfic/images/4/4e/Penthouse_3-Nam_Sung-Jin.jpg/revision/latest?cb=20240227150808",
+      "quote": "Je ne laisserai personne me dire ce que je mérite ou qui je dois être."
+    },
+    {
+      "id": "ph-eun-byeol",
+      "name": "Ha Eun-byeol",
+      "role": "Supporting",
+      "img": "https://static.wikia.nocookie.net/penthousefanfic/images/c/cd/Photo-1-16162426233171797872428.jpg/revision/latest?cb=20240215030355",
+      "quote": "Je dois toujours être la première, sinon ma mère ne sera jamais fière de moi."
+    },
+    {
+      "id": "ph-yoon-cheol",
+      "name": "Ha Yoon-cheol",
+      "role": "Supporting",
+      "img": "https://0.soompi.io/wp-content/uploads/2021/02/07200439/yoon-jong-hoon2.jpg",
+      "quote": "J'ai fait des erreurs que je ne pourrai jamais vraiment réparer."
+    }
+  ]
+}

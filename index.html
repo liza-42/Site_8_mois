@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="https://mathcracker.com/images/legacy/binomial-theorem.png" />
+    <title>Pour nos 8 mois — Terres du Milieu</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="entete">
+      <img src="https://mathcracker.com/images/legacy/binomial-theorem.png" alt="Voici le logo du site" width="100" height="80">
+      <div class="entete-texte">
+        <h1>♡ Nos 8 mois à deux ♡</h1>
+        <p>
+          Un petit voyage parmi tes personnages et citations préférés bien évidemment sur LOTR (et plus), avec un
+          mot doux en fin de page hihi. Un petit retour avec le fameux binôme de Newton.
+        </p>
+      </div>
+      <nav aria-label="Navigation principale">
+        <ul class="menu">
+          <li><a href="#LOTR" aria-current="page">LOTR</a></li>
+          <li><a href="#ThePenthouse">The Penthouse</a></li>
+          <li><a href="#AOT">AOT</a></li>
+          <li><a href="#titre-mot">Petits mots</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="conteneur">
+      <!-- Barre de recherche & filtres (Flexbox) -->
+      <!-- Section LOTR -->
+      <section aria-labelledby="titre-explorateur" id="LOTR">
+        <h2 id="titre-explorateur">Explore l'univers du Seigneur des Anneaux</h2>
+
+        <form id="form-filtres" class="barre-filtres">
+          <div class="champ-groupe">
+            <label for="recherche">Rechercher</label>
+            <input id="recherche" name="recherche" type="search" placeholder="Ex. Gandalf, Sam, anneau..." />
+          </div>
+
+          <div class="champ-groupe">
+            <label for="filtre-race">Race</label>
+            <select id="filtre-race" name="race"> <!-- liste déroulante -->
+              <option value="">Toutes</option>
+              <option value="Hobbit">Hobbit</option>
+              <option value="Elf">Elfe</option>
+              <option value="Human">Humain</option>
+              <option value="Dwarf">Nain</option>
+              <option value="Maiar">Maiar</option>
+            </select>
+          </div>
+          <div class="champ-groupe champ-case">
+            <label class="case-favoris">
+                <input id="filtre-favoris" name="favorisOnly" type="checkbox" />
+                <span>Favoris uniquement</span>
+            </label>
+          </div>
+          <div class="champ-groupe champ-action">
+            <button id="btn-reinitialiser-filtres" type="button" class="btn-secondaire">
+                Réinitialiser les filtres
+            </button>
+          </div>
+        </form>
+
+        <!-- Zone d'état dynamique lue par les lecteurs d'écran -->
+        <p id="etat-catalogue" class="etat" aria-live="polite">
+          Prêt à charger les données...
+        </p>
+
+        <!-- Grille de cartes (CSS Grid) -->
+        <ul id="grille-cartes" class="grille"></ul>
+
+        <p id="aucun-resultat" class="aucun-resultat" hidden>
+          Aucun compagnon ne correspond à ta recherche.
+        </p>
+        <div class="zone-pagination">
+            <button id="btn-charger-plus" type="button" class="btn-secondaire" hidden>
+                Charger plus
+            </button>
+        </div>
+      </section>
+
+
+      <!-- Section The Penthouse -->
+      <section aria-labelledby="titre-thepenthouse" id="ThePenthouse">
+        <h2 id="titre-thepenthouse">Vive The Penthouse !</h2>
+        <p>Go regarder les différents personnages iconic de The Penthouse ! </p>
+        <p id="etat-penthouse" class="etat" aria-live="polite">
+          Prêt à charger les personnages de The Penthouse...
+        </p>
+        <ul id="grille-penthouse" class="grille"></ul>
+      </section>
+
+      <!-- Section AOT -->
+      <section aria-labelledby="titre-aot" id="AOT">
+        <h2 id="titre-aot">Vive AOT !</h2>
+        <p id="etat-aot" class="etat" aria-live="polite">
+          Prêt à charger les personnages AOT...
+        </p>
+        <ul id="grille-aot" class="grille"></ul>
+      </section>
+
+
+
+      <!-- Livre d'or / petit mot cadeau (formulaire accessible) -->
+      <section aria-labelledby="titre-mot">
+        <h2 id="titre-mot">Laisser un mot pour nos 8 mois</h2>
+
+        <form id="form-mot" novalidate>
+          <fieldset>
+            <legend>Ton message</legend>
+
+            <div class="champ-groupe">
+              <label for="auteur">De la part de</label>
+              <input
+                id="auteur"
+                name="auteur"
+                type="text"
+                required
+                aria-describedby="auteur-erreur"
+              />
+              <p id="auteur-erreur" class="erreur" hidden></p>
+            </div>
+
+            <div class="champ-groupe">
+              <label for="texte-mot">Message</label>
+              <textarea
+                id="texte-mot"
+                name="texteMot"
+                rows="3"
+                required
+                aria-describedby="texte-mot-erreur"
+              ></textarea>
+              <p id="texte-mot-erreur" class="erreur" hidden></p>
+            </div>
+
+            <button id="btn-envoyer-mot" type="submit" class="btn-principal">
+              Ajouter au parchemin
+            </button>
+          </fieldset>
+        </form>
+
+        <p id="etat-mot" class="etat" aria-live="polite"></p>
+        <ul id="liste-mots" class="liste-mots"></ul>
+      </section>
+    </main>
+
+    <!-- Modèle cloné par JavaScript pour chaque carte -->
+    <template id="modele-carte">
+      <li class="carte">
+        <article>
+          <h3 class="carte-titre"></h3>
+          <p class="carte-meta"></p>
+          <button type="button" class="btn-favori" aria-pressed="false">
+            Ajouter aux favoris
+          </button>
+        </article>
+      </li>
+    </template>
+
+    <!-- Version The Penthouse -->
+    <template id="modele-carte-penthouse">
+      <li class="carte modele-carte-penthouse">
+        <img class="carte-img" alt="" loading="lazy" />
+        <div class="carte-contenu">
+          <h3 class="carte-titre"></h3>
+          <p class="carte-role"></p>
+          <blockquote class="carte-citation"></blockquote>
+          <button type="button" class="btn-favori" aria-pressed="false">
+            Ajouter aux favoris
+          </button>
+        </div>
+      </li>
+    </template>
+
+
+    <!-- Version AOT -->
+    <template id="modele-carte-aot">
+      <li class="carte carte-aot">
+        <img class="carte-img" alt="" loading="lazy" />
+        <div class="carte-contenu">
+          <h3 class="carte-titre"></h3>
+          <p class="carte-role"></p>
+          <button type="button" class="btn-favori" aria-pressed="false">
+            Ajouter aux favoris
+          </button>
+        </div>
+      </li>
+    </template>
+
+  </body>
+</html>

@@ -1,0 +1,381 @@
+/* Variables de thème : ambiance parchemin & forêt de la Lorien */
+:root {
+  --fond: #f7f3ea;
+  --surface: #ffffff;
+  --texte: #1f2421;
+  --texte-doux: #525954;
+  --principale: #753a31;
+  --principale-fonce: #1f442a;
+  --accent: #b0892c;
+  --erreur: #a12622;
+  --bordure: #d8d0c0;
+  --rayon: 10px;
+}
+
+/* Règle d'or : la largeur annoncée inclut padding et bordure */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif; /* font de secours hehe */
+  background-color: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+/* Repère clavier toujours net */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Passe proprement en colonne sur petit écran */
+  gap: 1.5rem;
+  background-color: var(--principale);
+  color: #ffffff;
+  padding: 1rem 1.25rem;
+}
+
+.entete-texte {
+  flex: 1 1 320px;
+  max-width: 50rem;
+  text-align: center;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+}
+
+.menu a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 1000px);
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Flexbox (1D) : aligner recherche et select sur une ligne */
+.barre-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.champ-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 220px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  background-color: var(--surface);
+  color: var(--texte);
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--erreur);
+  background-color: #fff6f5;
+}
+
+.champ-case {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  padding-bottom: 0.6rem;
+}
+
+.case-favoris {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.case-favoris input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--principale);
+  cursor: pointer;
+}
+
+.champ-action {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+.btn-secondaire {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--bordure);
+  background-color: var(--surface);
+  color: var(--texte);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secondaire:hover:not(:disabled) {
+  border-color: var(--principale);
+  background-color: #eef3ef;
+}
+
+.zone-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+
+/* CSS Grid (2D) : grille responsive sans media query complexe */
+.grille {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.carte {
+  background-color: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.carte article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.carte-titre {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.carte-meta {
+  margin: 0;
+  color: var(--texte-doux);
+  flex-grow: 1; /* pousse le bouton favori tout en bas */
+}
+
+.btn-favori,
+.btn-principal {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--principale);
+  transition: background-color 0.15s ease;
+}
+
+.btn-favori {
+  background-color: transparent;
+  color: var(--principale);
+}
+
+/* Synchronisation visuelle avec l'attribut ARIA */
+.btn-favori[aria-pressed="true"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #1f2421;
+  font-weight: 600;
+}
+
+.btn-favori[aria-pressed="true"]::before {
+  content: "★ ";
+}
+
+.btn-principal {
+  background-color: var(--principale);
+  color: #ffffff;
+  margin-top: 0.75rem;
+}
+
+.btn-principal:hover:not(:disabled) {
+  background-color: var(--principale-fonce);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+fieldset {
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1.25rem;
+  background-color: var(--surface);
+}
+
+legend {
+  font-weight: 700;
+  padding: 0 0.4rem;
+}
+
+.erreur {
+  margin: 0;
+  color: var(--erreur);
+  font-size: 0.9rem;
+}
+
+.etat {
+  color: var(--texte-doux);
+  font-style: italic;
+}
+
+.aucun-resultat {
+  padding: 1rem;
+  border: 1px dashed var(--bordure);
+  border-radius: var(--rayon);
+  text-align: center;
+}
+
+.liste-mots {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+
+
+/* Empêche toute carte de la grille de pousser ou de se faire écraser */
+.grille > * {
+  min-width: 0;
+}
+
+/* Reset explicite de blockquote au cas où */
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+/* Section The Penthouse */
+.carte-penthouse {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  min-width: 0;
+}
+
+.carte-penthouse .carte-img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  object-position: top;
+  background-color: rgba(0, 0, 0, 0.08);
+  display: block;
+}
+
+.carte-penthouse .carte-contenu {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.carte-penthouse .carte-titre,
+.carte-penthouse .carte-role {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.carte-penthouse .carte-citation {
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--accent);
+  font-style: italic;
+  line-height: 1.45;
+  min-width: 0;
+  overflow-wrap: break-word; /* évite de casser chaque mot en 1 lettre */
+}
+
+.carte-penthouse .btn-favori {
+  margin-top: auto;
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+
+
+
+
+/*Section AOT*/
+.carte-aot {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.carte-img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  object-position: top; /* évite de couper le haut des visages */
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.carte-contenu {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.carte-infos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.92rem;
+}
